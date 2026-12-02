@@ -79,11 +79,13 @@ Dates are generated relative to seed time so dashboards/lists have recent data.
 
 ## Static Catalog Data
 
-`data/mock/report_options.json` provides form/catalog options used by report forms and detail sections:
+`data/mock/report_options.json` provides form/catalog options used by report forms, the store, and detail sections:
 
 - Evidence constraints: max images, max size, accepted types.
 - Individual: subject types, behaviors.
 - Infrastructure: infrastructure types, issue types, severities.
+
+`data/mock/user.json` is a legacy citizen-profile sample and is not imported by the current seed. The demo citizen profile is defined directly in `lib/mock/seed.ts`.
 
 `lib/report-catalog.ts` contains category metadata/paths/code prefixes (`BC` individual, `HT` infrastructure).
 
@@ -129,6 +131,7 @@ Key store mutations in `lib/mock/store.ts`:
 - Session `{ userId, role, signedInAt }` is written to localStorage and cookie.
 - `getSession()` validates stored/cookie session against active user and role.
 - `signOut()` clears localStorage session and cookie.
+- Demo account switching calls `signIn()` and then `router.replace()` + `router.refresh()`. The layout's `SessionProvider key={session.userId}` remounts for the new user, which keeps role-specific navigation and shell state from carrying over.
 - Server guard resolves cookie session against `seedUsers()` for initial shell render; client store remains source for interactive data.
 
 ## Caveats
@@ -137,4 +140,5 @@ Key store mutations in `lib/mock/store.ts`:
 - No encryption/signing/integrity for cookie or localStorage.
 - `localStorage` quota can affect evidence/data persistence; store writes may return `persisted: false`.
 - Server `getStore()` returns seed, not user-mutated browser state; request-time guards rely on cookie + seed identity, while client UI hydrates actual store after mount.
+- Runtime admin changes are browser-local. Deactivating a user does not invalidate an already-issued cookie because `resolveServerUser()` checks the seed copy, not the mutated store; the client store is the effective source after mount until the session is refreshed or signed out.
 - No conflict resolution for concurrent multi-tab writes beyond last-write-wins storage replacement.

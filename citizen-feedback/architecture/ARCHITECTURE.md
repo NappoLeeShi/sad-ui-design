@@ -15,10 +15,11 @@ SAD Citizen Feedback (`citizen-feedback/`) is a single Next.js App Router protot
 | `app/` | App Router routes, root layout, login, signed-in segment layout, not-found. |
 | `components/` | UI and feature components grouped by domain (`admin`, `auth`, `citizen`, `layout`, `providers`, `reports`, `shared`, `staff`, `ui`). |
 | `lib/` | Domain types, workflow rules, auth route policy, mock store/services, utilities. |
-| `data/mock/` | Static JSON catalogs and legacy seed history inputs. |
+| `data/mock/` | Static JSON catalogs and legacy seed inputs. `user.json` is retained but unused; the seed profile is defined in `lib/mock/seed.ts`. |
 | `scripts/` | Node/tsx verification scripts for workflow and admin logic. |
 | `public/` | Static assets. |
 | `proxy.ts` | Next.js request proxy for session/role route guarding. |
+| `next.config.ts` | App config: root redirect to `/login`, Cache Components, partial prefetching, Turbopack CSS loader, agent feedback/upgrade flags. |
 
 ## Runtime Boundaries
 
@@ -28,10 +29,11 @@ SAD Citizen Feedback (`citizen-feedback/`) is a single Next.js App Router protot
 - `app/(app)/layout.tsx` is `instant = false`; it reads the mock session cookie on the server, resolves the seed user, and wraps children in `SessionProvider` + `RoleShell`. Missing/invalid session redirects to `/login`.
 - `app/login/page.tsx` is `instant = false`; it reads `searchParams.next` and passes active seed accounts to `LoginForm`.
 - `proxy.ts` runs before matched routes. It checks the `sad_session` cookie and enforces role path access. The cookie is a **routing hint only**, not a security boundary.
+- `next.config.ts` enables `cacheComponents` and `partialPrefetching`. Routes that depend on cookies, URL params, or client-hydrated data opt out with `export const instant = false`. The config also redirects `/` to `/login`.
 
 ### Client-side interactive
 
-- `SessionProvider` holds the signed-in user/session for the client tree, refreshes from local storage, and handles sign-out.
+- `SessionProvider` receives the server session/user, holds the signed-in user for the client tree, and handles sign-out and user refresh. `app/(app)/layout.tsx` keys it with `session.userId`, so switching demo accounts or signing in as another role remounts the provider instead of retaining the previous user/shell state.
 - `useAppStore()` subscribes to the mock store via `useSyncExternalStore`. Server snapshot is `null`; client snapshot hydrates from `localStorage` after mount to avoid hydration mismatch.
 - Most screens under `components/` are client components because they read session/store, filter/paginate, or perform mutations.
 
@@ -83,8 +85,8 @@ Defined in `lib/types/report.ts` and `lib/types/domain.ts`.
 | `lib/workflow.ts` | Workflow action metadata, permission checks, priority/SLA/overdue helpers. |
 | `lib/report-status.ts` | Status/priority/role labels, tones, ordering, SLA days. |
 | `lib/report-catalog.ts` | Report category metadata and paths. |
-| `components/layout/*Shell.tsx` | App chrome/navigation. `RoleShell` renders `StaffShell` for all roles; citizen uses the same desktop sidebar layout with citizen nav items. |
-| `components/staff/ReportWorkspace.tsx` | Shared staff/admin report detail workspace. |
+| `components/layout/*Shell.tsx` | App chrome/navigation. `RoleShell` renders `StaffShell` for all roles; citizen uses the same desktop sidebar layout with citizen nav items. `CitizenShell.tsx` is a legacy mobile shell retained in the tree but no longer mounted. |
+| `components/staff/ReportWorkspace.tsx` | Shared staff/admin report detail workspace. Processing users may open only reports assigned to them. |
 | `components/reports/*` | Citizen/staff report detail sections and report forms. |
 
 ## Detailed Docs
@@ -116,4 +118,6 @@ npm run build
 - Mock credentials are in seed data; cookie/localStorage session is not secure.
 - Evidence images are client data URLs and constrained by browser storage.
 - No true multi-user realtime; only same-browser storage event synchronization.
+- The request-time guard resolves the cookie against seed users, not the browser-mutated store. Runtime admin changes such as deactivating a user do not invalidate an already-issued cookie; the client store becomes the effective source after mount.
+- Admin can reach `/workspace/[id]` read-only, but there is no dedicated admin report queue; staff report lists live under intake, processing, and supervisor routes.
 - `IMPLEMENTATION_REPORT.md` contains implementation evidence and known limitations; this `architecture/` set is the stable code-oriented reference.

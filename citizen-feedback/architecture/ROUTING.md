@@ -9,9 +9,11 @@ Routing uses Next.js App Router under `app/`.
 | Route/File | Purpose | Notes |
 |---|---|---|
 | `app/layout.tsx` | Root HTML/body, font, metadata, viewport. | Wraps all pages in `bg-surface-variant`. |
+| `/` | Root redirect. | `next.config.ts` redirects `/` to `/login` with `permanent: false`. |
 | `app/not-found.tsx` | App not-found page. | Unknown paths are allowed through proxy so Next can render not-found. |
-| `app/login/page.tsx` | Shared login page for all roles. | `instant = false`; reads `searchParams.next`; redirects signed-in users client-side via `LoginForm`. |
+| `app/login/page.tsx` | Shared login page for all roles. | `instant = false`; reads `searchParams.next`. `proxy.ts` redirects signed-in users to their role home; `LoginForm` also checks the client session. |
 | `proxy.ts` | Request guard. | Redirects unauthenticated users to `/login?next=...`; redirects signed-in users away from `/login`; redirects role-mismatched paths to role home. |
+| `next.config.ts` | App config. | Enables Cache Components and partial prefetching; routes opt out with `instant = false`. |
 
 ### Signed-in Segment
 
@@ -20,9 +22,11 @@ Routing uses Next.js App Router under `app/`.
 1. Reads mock session cookie with `getServerSession()`.
 2. Resolves user from seed with `resolveServerUser()`.
 3. Redirects to `/login` if missing.
-4. Renders `SessionProvider` + `RoleShell`.
+4. Renders `SessionProvider key={session.userId}` + `RoleShell`.
 
-`RoleShell` renders `StaffShell` for all signed-in roles. `StaffShell` selects nav items by role, including citizen desktop navigation.
+The `key` is intentional: signing in as another role, including through the account screen's demo account switcher, remounts `SessionProvider` so the previous user, role badge, and navigation cannot leak into the new session.
+
+`RoleShell` renders `StaffShell` for all signed-in roles. `StaffShell` selects nav items by role, including citizen desktop navigation. `CitizenShell.tsx` still exists as a legacy mobile shell but is not rendered.
 
 ## Route Map
 
@@ -66,7 +70,7 @@ Routing uses Next.js App Router under `app/`.
 |---|---|---|---|
 | `/account` | all signed-in roles | `app/(app)/account/page.tsx` | Account/profile and demo account switching. |
 | `/notifications` | all signed-in roles | `app/(app)/notifications/page.tsx` | Role-scoped notifications. |
-| `/workspace/[id]` | staff/admin, not citizen | `app/(app)/workspace/[id]/page.tsx` | Shared report workspace. `instant = false`. |
+| `/workspace/[id]` | intake/supervisor/admin; processing only if assigned; not citizen | `app/(app)/workspace/[id]/page.tsx` | Shared report workspace. `instant = false`; client guard hides reports outside the role scope. |
 
 ## Access Control
 
@@ -110,14 +114,16 @@ Defined by `ROLE_PREFIXES`, `SHARED_PREFIXES`, `STAFF_PREFIXES` in `lib/auth/rou
 - Desktop sidebar + mobile drawer.
 - Role-specific nav items from `NAV_BY_ROLE`.
 - Shows role/unit/user, unread notifications, account link, sign-out.
-- Workspace and role queues are linked from nav; workspace route itself is shared.
+- Role queues are linked from nav. The shared `/workspace/[id]` route is reached from report lists, dashboard tables, and notifications; it is not a nav item.
 
 ## Dynamic / Blocking Behavior
 
 Routes marked `instant = false` or dynamic by design:
 - `app/(app)/layout.tsx` - cookie-based session guard.
 - `app/login/page.tsx` - `searchParams`.
-- `app/(app)/reports/[category]/new/page.tsx` and `.../history/page.tsx` - param-dependent full render.
-- `app/(app)/workspace/[id]/page.tsx` - URL id + client-hydrated store.
+- `app/(app)/reports/[category]/page.tsx` - category param; category landing.
+- `app/(app)/reports/[category]/new/page.tsx` - category param; report form shell is category-specific.
+- `app/(app)/reports/[category]/history/page.tsx` - category param; category-specific history.
+- `app/(app)/workspace/[id]/page.tsx` - URL id plus client-hydrated store.
 
-`report detail` under citizen history uses `params.then(...)` with `Suspense` fallback for loading state. Many pages render metadata statically where possible; actual data is client-hydrated from mock store.
+The `new`, `history`, and category landing routes export `generateStaticParams()` for the two categories but still render fully per request because their content depends on the param. Citizen report detail at `app/(app)/reports/[category]/history/[id]/page.tsx` uses `params.then(...)` with a `Suspense` fallback for the loading state. Many pages render metadata statically where possible; actual report/user data is client-hydrated from the mock store.

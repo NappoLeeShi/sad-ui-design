@@ -43,7 +43,7 @@ Citizen submits report
   -> status=submitted, timeline submit, audit submit, notify intake
   -> Intake accepts/rejects
       -> reject: terminal rejected + citizen notified
-      -> accept: accepted
+      -> accept: accepted + citizen notified
   -> Intake assigns unit/officer/priority/dueAt
       -> assigned + citizen/officer notified
   -> Assigned officer starts
@@ -104,7 +104,22 @@ Notifications are in-app only (`AppNotification`).
 - `notificationsFor()` filters by user and sorts by time.
 - `unreadNotificationCount()` drives shell badges.
 - `NotificationsView` renders, marks read, mark-all-read.
-- Notification targets vary by action: citizen, assigned officer, intake, supervisors, or system/admin as seeded.
+- The actor is skipped when they would otherwise notify themselves.
+
+| Event | Recipients |
+|---|---|
+| `createReport` | All active intake officers. |
+| `accept` | Reporter. |
+| `reject` | Reporter. |
+| `assign` | Assigned officer + reporter. |
+| `start` | Reporter. |
+| `request_info` | Reporter. |
+| `provide_info` | Assigned officer. |
+| `resolve` | All active supervisors + reporter. |
+| `approve` | Reporter. |
+| `return` | Assigned officer. |
+
+Seed data also creates a few system notifications, including an admin seed notice and a supervisor weekly-performance notice; these are not produced by transitions.
 
 ## Audit Flow
 
@@ -123,7 +138,22 @@ Audit is append-only in mock store (`auditLogs`, newest-first).
 - processing: `assignedOfficerId === user.id`
 - intake/supervisor/admin: all reports
 
-`ReportWorkspace` additionally guards rendering for staff/admin and assigned processing officer. `canViewReport()` in workflow provides the domain rule.
+Admin has domain-level access to every report and `/workspace/[id]`, but no dedicated admin report queue in the UI; staff queues live under intake, processing, and supervisor routes.
+
+### Visibility and actions by status
+
+| Status | Citizen (owner) | Intake | Processing (assigned only) | Supervisor | Admin |
+|---|---|---|---|---|---|
+| `submitted` | View + track | View, `accept`, `reject` | — | View | View |
+| `accepted` | View + track | View, `reject`, `assign` | — | View | View |
+| `assigned` | View + track | View | View, `start` | View | View |
+| `processing` | View + track | View, `request_info` | View, `request_info`, `resolve` | View | View |
+| `info_requested` | View, `provide_info` | View | View | View | View |
+| `resolved` | View | View | View | View, `approve`, `return` | View |
+| `completed` | View | View | View | View | View |
+| `rejected` | View | View | View | View | View |
+
+The table describes what the current UI/workflow exposes; it is not the only possible flow. For example, intake may reject an already-accepted report, processing may request information, and supervisor may return a resolved report for more work. `ReportWorkspace` enforces visibility for intake/supervisor/admin and the assigned processing officer. `canViewReport()` in `lib/workflow.ts` expresses the same domain rule, but the workspace currently duplicates the check instead of calling the helper; keep them aligned if either changes.
 
 ## SLA and Overdue
 

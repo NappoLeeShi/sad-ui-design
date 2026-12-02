@@ -12,7 +12,7 @@ export default function LookupPage() {
     <>
       <PageHeader title="Tra cứu báo cáo" backHref="/home" historyBack={false} />
 
-      <main className="flex-1 px-5 py-6">
+      <div>
         <h2 className="text-display font-semibold tracking-tight text-on-surface">
           Kiểm tra tiến độ
         </h2>
@@ -23,7 +23,7 @@ export default function LookupPage() {
         <div className="mt-5">
           <ReportLookup />
         </div>
-      </main>
+      </div>
     </>
   );
 }

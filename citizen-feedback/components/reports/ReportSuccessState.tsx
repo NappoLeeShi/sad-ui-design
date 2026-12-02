@@ -28,7 +28,7 @@ export function ReportSuccessState({
   }, []);
 
   return (
-    <main className="flex-1 px-5 py-8">
+    <div className="mx-auto max-w-2xl rounded-card border border-outline/20 bg-surface px-6 py-10 sm:px-10">
       <div className="flex flex-col items-center text-center">
         <span className="grid size-16 place-items-center rounded-full bg-primary-container text-primary">
           <CircleCheck aria-hidden strokeWidth={1.5} className="size-8" />
@@ -87,6 +87,6 @@ export function ReportSuccessState({
           Gửi báo cáo khác
         </Button>
       </div>
-    </main>
+    </div>
   );
 }

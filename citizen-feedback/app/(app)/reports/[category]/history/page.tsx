@@ -45,11 +45,9 @@ export default async function ReportHistoryPage({
   const meta = REPORT_CATEGORY_META[categoryKey];
 
   return (
-    <>
+    <div className="space-y-6">
       <PageHeader title="Lịch sử yêu cầu" backHref={meta.basePath} />
-
-      <main className="flex-1 px-5 py-6">
-        <div className="mb-5 flex items-start justify-between gap-3">
+        <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <h2 className="text-section font-semibold text-on-surface">
               {meta.label}
@@ -67,10 +65,9 @@ export default async function ReportHistoryPage({
           </Link>
         </div>
 
-        <HotlineAction className="mb-5" />
+        <HotlineAction />
 
         <CitizenReportList category={categoryKey} />
-      </main>
-    </>
+    </div>
   );
 }

@@ -82,12 +82,7 @@ export function AccountView() {
   }
 
   return (
-    <div
-      className={cn(
-        "space-y-5",
-        user.role === "citizen" && "px-5 py-6",
-      )}
-    >
+    <div className="space-y-5">
       <PageHeading
         eyebrow="Tài khoản"
         title="Hồ sơ & phiên đăng nhập"

@@ -4,8 +4,6 @@ import { ArrowLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 
-import { cn } from "@/lib/utils/cn";
-
 export interface PageHeaderProps {
   title: string;
   backHref?: string;
@@ -45,26 +43,21 @@ export function PageHeader({
   }
 
   return (
-    <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-1 border-b border-outline/20 bg-surface px-2">
+    <div className="mb-5 flex items-center gap-2">
       {showBack && (
         <button
           type="button"
           onClick={handleBack}
           aria-label={backLabel}
-          className="grid size-10 shrink-0 place-items-center rounded-full text-on-surface transition-colors hover:bg-on-surface/6 focus-visible:outline-primary"
+          className="grid size-10 shrink-0 place-items-center rounded-control border border-outline/20 bg-surface text-on-surface/70 transition-colors hover:bg-surface-variant hover:text-on-surface focus-visible:outline-primary"
         >
           <ArrowLeft aria-hidden strokeWidth={1.5} className="size-5" />
         </button>
       )}
-      <h1
-        className={cn(
-          "min-w-0 flex-1 truncate text-section font-semibold text-on-surface",
-          !showBack && "pl-3",
-        )}
-      >
+      <h1 className="min-w-0 flex-1 truncate text-title font-semibold tracking-tight text-on-surface">
         {title}
       </h1>
       {action}
-    </header>
+    </div>
   );
 }

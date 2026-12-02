@@ -18,32 +18,28 @@ function ReportDetailContent({
 
   if (!categoryKey) {
     return (
-      <>
+      <div className="space-y-6">
         <PageHeader title="Chi tiết báo cáo" backHref="/feedback" />
-        <main className="flex-1 px-5 py-6">
-          <EmptyState
-            icon={FileText}
-            title="Không tìm thấy báo cáo"
-            description="Đường dẫn không thuộc danh mục phản ánh đang hoạt động."
-          />
-        </main>
-      </>
+        <EmptyState
+          icon={FileText}
+          title="Không tìm thấy báo cáo"
+          description="Đường dẫn không thuộc danh mục phản ánh đang hoạt động."
+        />
+      </div>
     );
   }
 
   const meta = REPORT_CATEGORY_META[categoryKey];
 
   return (
-    <>
+    <div className="space-y-6">
       <PageHeader
         title="Chi tiết báo cáo"
         backHref={meta.historyPath}
         historyBack={false}
       />
-      <main className="flex-1 px-5 py-6">
-        <ReportDetailView category={categoryKey} reportId={reportId} />
-      </main>
-    </>
+      <ReportDetailView category={categoryKey} reportId={reportId} />
+    </div>
   );
 }
 

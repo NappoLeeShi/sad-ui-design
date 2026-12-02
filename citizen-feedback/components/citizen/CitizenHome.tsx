@@ -50,17 +50,17 @@ function StatTile({
   icon: typeof Inbox;
 }) {
   return (
-    <div className="rounded-card border border-outline/15 bg-surface p-3">
+    <div className="rounded-card border border-outline/20 bg-surface p-4">
       <div className="flex items-center justify-between gap-2">
         <span className="text-caption text-on-surface/55">{label}</span>
-        <Icon aria-hidden strokeWidth={1.6} className="size-4 text-primary" />
+        <span className="grid size-8 place-items-center rounded-full bg-primary-container text-primary">
+          <Icon aria-hidden strokeWidth={1.6} className="size-4" />
+        </span>
       </div>
-      <p className="mt-2 text-title font-semibold tabular-nums leading-7 text-on-surface">
+      <p className="mt-3 text-title font-semibold tabular-nums leading-7 text-on-surface">
         {value}
       </p>
-      <p className="mt-0.5 text-[0.6875rem] leading-4 text-on-surface/45">
-        {hint}
-      </p>
+      <p className="mt-0.5 text-caption text-on-surface/45">{hint}</p>
     </div>
   );
 }
@@ -80,115 +80,100 @@ export function CitizenHome() {
   );
   const completed = reports.filter((report) => report.status === "completed");
   const unread = store ? unreadNotificationCount(store, user.id) : 0;
-  const recent = sorted.slice(0, 3);
+  const recent = sorted.slice(0, 4);
   const enabled = store?.settings.enabledCategories ?? [
     "individual",
     "infrastructure",
   ];
 
   return (
-    <>
-      <header className="relative overflow-hidden bg-primary px-5 pb-10 pt-5 text-on-primary">
-        <div
-          aria-hidden
-          className="absolute -right-12 -top-16 size-48 rounded-full border border-on-primary/15"
-        />
-        <div
-          aria-hidden
-          className="absolute -bottom-20 -left-10 size-44 rounded-full border border-on-primary/10"
-        />
-
-        <div className="relative flex items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-2">
-            <BrandMark inverse className="size-8 rounded-[0.55rem]" />
-            <span>
-              <span className="block text-label font-semibold tracking-[0.1em]">
-                SAD
-              </span>
-              <span className="block text-[0.625rem] text-on-primary/65">
+    <div className="space-y-6">
+      <section className="overflow-hidden rounded-card border border-outline/20 bg-surface">
+        <div className="relative bg-primary px-6 py-7 text-on-primary sm:px-8">
+          <div
+            aria-hidden
+            className="absolute -right-16 -top-16 size-48 rounded-full border border-on-primary/15"
+          />
+          <div
+            aria-hidden
+            className="absolute -bottom-20 left-1/3 size-44 rounded-full border border-on-primary/10"
+          />
+          <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <p className="inline-flex items-center gap-2 rounded-full bg-on-primary/12 px-3 py-1 text-caption font-medium text-on-primary/90">
+                <BrandMark inverse className="size-6 rounded-[0.45rem]" />
                 Cổng Góp ý &amp; Phản ánh
-              </span>
-            </span>
-          </span>
+              </p>
+              <p className="mt-4 text-label text-on-primary/75">Xin chào,</p>
+              <h1 className="mt-1 text-display font-semibold tracking-tight sm:text-[2rem]">
+                {user.fullName}
+              </h1>
+              <p className="mt-2 max-w-xl text-body leading-6 text-on-primary/80">
+                Theo dõi phản ánh đã gửi, nhận cập nhật xử lý và gửi yêu cầu mới
+                từ một nơi làm việc rõ ràng.
+              </p>
+              <p className="mt-3 inline-flex h-7 items-center rounded-full bg-on-primary/14 px-3 text-caption font-medium text-on-primary">
+                {user.citizenProfile?.accountLevel ?? "Tài khoản người dân"}
+              </p>
+            </div>
 
-          <Link
-            href="/notifications"
-            aria-label={
-              unread > 0 ? `Thông báo, ${unread} chưa đọc` : "Thông báo"
-            }
-            className="relative grid size-9 place-items-center rounded-full bg-on-primary/12 text-on-primary transition-colors hover:bg-on-primary/20"
-          >
-            <Bell aria-hidden strokeWidth={1.6} className="size-5" />
-            {unread > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 grid min-w-4 place-items-center rounded-full bg-surface px-1 text-[0.625rem] font-semibold leading-4 text-primary">
-                {unread > 9 ? "9+" : unread}
-              </span>
-            )}
-          </Link>
+            <div className="flex flex-col gap-2 sm:flex-row lg:w-[22rem]">
+              <Link
+                href="/feedback"
+                className={buttonClasses({
+                  size: "lg",
+                  fullWidth: true,
+                  className:
+                    "bg-surface text-primary hover:bg-surface/92 active:bg-surface/85",
+                })}
+              >
+                <FilePlus aria-hidden strokeWidth={1.6} className="size-4" />
+                Gửi phản ánh
+              </Link>
+              <Link
+                href="/lookup"
+                className={buttonClasses({
+                  variant: "secondary",
+                  size: "lg",
+                  fullWidth: true,
+                  className:
+                    "border-on-primary/25 bg-transparent text-on-primary hover:bg-on-primary/10 active:bg-on-primary/15",
+                })}
+              >
+                <Search aria-hidden strokeWidth={1.6} className="size-4" />
+                Tra cứu mã
+              </Link>
+            </div>
+          </div>
         </div>
 
-        <div className="relative mt-7">
-          <p className="text-label text-on-primary/70">Xin chào,</p>
-          <h1 className="mt-1 text-[1.65rem] font-semibold leading-8 tracking-tight">
-            {user.fullName}
-          </h1>
-          <p className="mt-1.5 inline-flex h-6 items-center rounded-full bg-on-primary/15 px-2.5 text-caption font-medium text-on-primary">
-            {user.citizenProfile?.accountLevel ?? "Tài khoản người dân"}
-          </p>
-        </div>
-
-        <div className="relative mt-6 flex gap-2">
-          <Link
-            href="/feedback"
-            className={buttonClasses({
-              size: "md",
-              fullWidth: true,
-              className:
-                "bg-surface text-primary hover:bg-surface/90 active:bg-surface/80",
-            })}
-          >
-            <FilePlus aria-hidden strokeWidth={1.6} className="size-4" />
-            Gửi phản ánh
-          </Link>
-          <Link
-            href="/lookup"
-            aria-label="Tra cứu theo mã"
-            className={buttonClasses({
-              variant: "secondary",
-              size: "md",
-              className:
-                "border-on-primary/25 bg-transparent text-on-primary hover:bg-on-primary/10 active:bg-on-primary/15",
-            })}
-          >
-            <Search aria-hidden strokeWidth={1.6} className="size-4" />
-            Tra cứu
-          </Link>
-        </div>
-      </header>
-
-      <main className="flex-1 px-5 pb-8">
-        <div className="-mt-6 grid grid-cols-3 gap-2">
+        <div className="grid gap-3 border-t border-outline/15 bg-surface px-6 py-5 sm:grid-cols-3 sm:px-8">
           <StatTile
             label="Đang xử lý"
             value={open.length}
-            hint="Chưa kết thúc"
+            hint="Báo cáo chưa kết thúc"
             icon={Inbox}
           />
           <StatTile
             label="Hoàn thành"
             value={completed.length}
-            hint="Đã có kết quả"
+            hint="Đã có kết quả xử lý"
             icon={CircleCheck}
           />
           <StatTile
             label="Thông báo"
             value={unread}
-            hint="Chưa đọc"
+            hint="Cập nhật chưa đọc"
             icon={Bell}
           />
         </div>
+      </section>
 
-        <section aria-labelledby="recent-heading" className="mt-7">
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+        <section
+          aria-labelledby="recent-heading"
+          className="rounded-card border border-outline/20 bg-surface p-5 sm:p-6"
+        >
           <div className="flex items-end justify-between gap-3">
             <div>
               <h2
@@ -197,20 +182,20 @@ export function CitizenHome() {
               >
                 Phản ánh gần đây
               </h2>
-              <p className="mt-0.5 text-caption text-on-surface/50">
+              <p className="mt-0.5 text-caption text-on-surface/55">
                 Cập nhật mới nhất trên báo cáo của bạn.
               </p>
             </div>
             <Link
               href="/reports"
-              className="inline-flex shrink-0 items-center gap-1 text-label font-medium text-primary"
+              className="inline-flex shrink-0 items-center gap-1 text-label font-medium text-primary hover:underline"
             >
               Xem tất cả
               <ChevronRight aria-hidden strokeWidth={1.6} className="size-4" />
             </Link>
           </div>
 
-          <div className="mt-3">
+          <div className="mt-4">
             {loading ? (
               <LoadingState label="Đang tải báo cáo" className="py-8" />
             ) : recent.length === 0 ? (
@@ -234,10 +219,10 @@ export function CitizenHome() {
                   <li key={report.id}>
                     <Link
                       href={homePath(report)}
-                      className="block rounded-card border border-outline/25 bg-surface p-3.5 transition-colors hover:border-primary/35 hover:bg-primary/2"
+                      className="block rounded-card border border-outline/20 bg-surface p-4 transition-colors hover:border-primary/35 hover:bg-primary/3"
                     >
                       <div className="flex items-start justify-between gap-3">
-                        <span className="font-mono text-caption tabular-nums text-on-surface/50">
+                        <span className="font-mono text-caption tabular-nums text-on-surface/55">
                           {report.code}
                         </span>
                         <StatusBadge status={report.status} />
@@ -245,9 +230,9 @@ export function CitizenHome() {
                       <p className="mt-2 line-clamp-2 text-body font-semibold leading-5 text-on-surface">
                         {report.title}
                       </p>
-                      <div className="mt-2 flex items-center justify-between gap-3 text-caption text-on-surface/50">
+                      <div className="mt-2 flex items-center justify-between gap-3 text-caption text-on-surface/55">
                         <span>{formatDateTime(report.statusUpdatedAt)}</span>
-                        <span className="inline-flex items-center gap-0.5">
+                        <span className="inline-flex items-center gap-0.5 text-primary">
                           Chi tiết
                           <ChevronRight
                             aria-hidden
@@ -264,147 +249,154 @@ export function CitizenHome() {
           </div>
         </section>
 
-        <section aria-labelledby="categories-heading" className="mt-7">
-          <h2
-            id="categories-heading"
-            className="text-section font-semibold text-on-surface"
+        <div className="space-y-6">
+          <section
+            aria-labelledby="categories-heading"
+            className="rounded-card border border-outline/20 bg-surface p-5 sm:p-6"
           >
-            Danh mục tiếp nhận
-          </h2>
-          <div className="mt-3 space-y-2">
-            {(Object.keys(REPORT_CATEGORY_META) as ReportCategory[]).map(
-              (category) => {
-                const meta = REPORT_CATEGORY_META[category];
-                const Icon = categoryIcons[category];
-                const isEnabled = enabled.includes(category);
+            <h2
+              id="categories-heading"
+              className="text-section font-semibold text-on-surface"
+            >
+              Danh mục tiếp nhận
+            </h2>
+            <div className="mt-4 space-y-2">
+              {(Object.keys(REPORT_CATEGORY_META) as ReportCategory[]).map(
+                (category) => {
+                  const meta = REPORT_CATEGORY_META[category];
+                  const Icon = categoryIcons[category];
+                  const isEnabled = enabled.includes(category);
 
-                if (!isEnabled) {
+                  if (!isEnabled) {
+                    return (
+                      <div
+                        key={category}
+                        className="flex items-center gap-3 rounded-card border border-outline/15 bg-surface-variant/50 p-3.5"
+                      >
+                        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-surface-variant text-on-surface/35">
+                          <Icon aria-hidden strokeWidth={1.5} className="size-4" />
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-label font-medium text-on-surface/45">
+                            {meta.shortLabel}
+                          </p>
+                          <p className="text-caption text-on-surface/40">
+                            Tạm đóng bởi quản trị hệ thống
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  }
+
                   return (
-                    <div
+                    <Link
                       key={category}
-                      className="flex items-center gap-3 rounded-card border border-outline/15 bg-surface-variant/50 p-3.5"
+                      href={meta.basePath}
+                      className="flex items-center gap-3 rounded-card border border-outline/20 bg-surface p-3.5 transition-colors hover:border-primary/35 hover:bg-primary/3"
                     >
-                      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-surface-variant text-on-surface/35">
+                      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary-container text-primary">
                         <Icon aria-hidden strokeWidth={1.5} className="size-4" />
                       </span>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-label font-medium text-on-surface/45">
+                        <p className="truncate text-label font-semibold text-on-surface">
                           {meta.shortLabel}
                         </p>
-                        <p className="text-caption text-on-surface/40">
-                          Tạm đóng bởi quản trị hệ thống
+                        <p className="line-clamp-1 text-caption text-on-surface/55">
+                          {meta.description}
                         </p>
                       </div>
-                    </div>
+                      <ChevronRight
+                        aria-hidden
+                        strokeWidth={1.6}
+                        className="size-4 shrink-0 text-on-surface/35"
+                      />
+                    </Link>
                   );
-                }
+                },
+              )}
+            </div>
+          </section>
 
+          <section
+            aria-labelledby="process-heading"
+            className="rounded-card border border-outline/20 bg-surface p-5 sm:p-6"
+          >
+            <h2
+              id="process-heading"
+              className="text-section font-semibold text-on-surface"
+            >
+              Quy trình xử lý
+            </h2>
+            <ol className="mt-4 space-y-2">
+              {[
+                {
+                  icon: FilePlus,
+                  title: "Gửi và tiếp nhận",
+                  text: "Bạn gửi thông tin; cán bộ tiếp nhận kiểm tra tính hợp lệ.",
+                },
+                {
+                  icon: ClipboardList,
+                  title: "Phân công và xử lý",
+                  text: "Đơn vị chuyên môn xác minh, có thể yêu cầu bổ sung.",
+                },
+                {
+                  icon: CircleCheck,
+                  title: "Phê duyệt và công bố",
+                  text: "Cấp giám sát phê duyệt kết quả trước khi bạn nhận thông báo.",
+                },
+              ].map((step, index) => {
+                const Icon = step.icon;
                 return (
-                  <Link
-                    key={category}
-                    href={meta.basePath}
-                    className="flex items-center gap-3 rounded-card border border-outline/25 bg-surface p-3.5 transition-colors hover:border-primary/35 hover:bg-primary/2"
+                  <li
+                    key={step.title}
+                    className="flex items-start gap-3 rounded-card border border-outline/15 bg-surface-variant/35 p-3.5"
                   >
-                    <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary-container text-primary">
+                    <span className="relative grid size-8 shrink-0 place-items-center rounded-full bg-primary-container text-primary">
                       <Icon aria-hidden strokeWidth={1.5} className="size-4" />
+                      <span
+                        aria-hidden
+                        className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-on-surface text-[0.5625rem] font-semibold text-surface tabular-nums"
+                      >
+                        {index + 1}
+                      </span>
                     </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-label font-semibold text-on-surface">
-                        {meta.shortLabel}
+                    <div className="min-w-0">
+                      <p className="text-label font-semibold text-on-surface">
+                        {step.title}
                       </p>
-                      <p className="line-clamp-1 text-caption text-on-surface/55">
-                        {meta.description}
+                      <p className="mt-0.5 text-caption leading-5 text-on-surface/55">
+                        {step.text}
                       </p>
                     </div>
-                    <ChevronRight
-                      aria-hidden
-                      strokeWidth={1.6}
-                      className="size-4 shrink-0 text-on-surface/35"
-                    />
-                  </Link>
+                  </li>
                 );
-              },
-            )}
-          </div>
-        </section>
-
-        <section aria-labelledby="process-heading" className="mt-7">
-          <h2
-            id="process-heading"
-            className="text-section font-semibold text-on-surface"
-          >
-            Một phản ánh đi qua đâu?
-          </h2>
-          <ol className="mt-3 space-y-2">
-            {[
-              {
-                icon: FilePlus,
-                title: "Gửi và tiếp nhận",
-                text: "Bạn gửi thông tin; cán bộ tiếp nhận kiểm tra tính hợp lệ.",
-              },
-              {
-                icon: ClipboardList,
-                title: "Phân công và xử lý",
-                text: "Đơn vị chuyên môn xác minh, có thể yêu cầu bổ sung.",
-              },
-              {
-                icon: CircleCheck,
-                title: "Phê duyệt và công bố",
-                text: "Cấp giám sát phê duyệt kết quả trước khi bạn nhận thông báo.",
-              },
-            ].map((step, index) => {
-              const Icon = step.icon;
-              return (
-                <li
-                  key={step.title}
-                  className="flex items-start gap-3 rounded-card border border-outline/20 bg-surface p-3.5"
-                >
-                  <span className="relative grid size-8 shrink-0 place-items-center rounded-full bg-primary-container text-primary">
-                    <Icon aria-hidden strokeWidth={1.5} className="size-4" />
-                    <span
-                      aria-hidden
-                      className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-on-surface text-[0.5625rem] font-semibold text-surface tabular-nums"
-                    >
-                      {index + 1}
-                    </span>
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-label font-semibold text-on-surface">
-                      {step.title}
-                    </p>
-                    <p className="mt-0.5 text-caption leading-5 text-on-surface/55">
-                      {step.text}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-        </section>
-
-        <div className="mt-7">
-          <HotlineAction />
+              })}
+            </ol>
+          </section>
         </div>
+      </div>
 
-        <div className="mt-5 flex items-center justify-between gap-3 rounded-card border border-outline/20 bg-surface-variant/40 px-4 py-3">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start">
+        <HotlineAction />
+        <div className="flex items-center justify-between gap-3 rounded-card border border-outline/20 bg-surface px-4 py-3 lg:min-w-72">
           <div className="flex items-center gap-2 text-caption text-on-surface/55">
             <FileSearch aria-hidden strokeWidth={1.5} className="size-4" />
             Đã có mã báo cáo?
           </div>
           <Link
             href="/lookup"
-            className="inline-flex items-center gap-1 text-label font-medium text-primary"
+            className="inline-flex items-center gap-1 text-label font-medium text-primary hover:underline"
           >
             Tra cứu
             <ArrowRight aria-hidden strokeWidth={1.6} className="size-3.5" />
           </Link>
         </div>
+      </div>
 
-        <p className="mt-6 text-center text-caption text-on-surface/40">
-          Bản mô phỏng · Dữ liệu lưu trên trình duyệt · Cập nhật{" "}
-          {formatDate(new Date().toISOString())}
-        </p>
-      </main>
-    </>
+      <p className="text-center text-caption text-on-surface/40">
+        Bản mô phỏng · Dữ liệu lưu trên trình duyệt · Cập nhật{" "}
+        {formatDate(new Date().toISOString())}
+      </p>
+    </div>
   );
 }

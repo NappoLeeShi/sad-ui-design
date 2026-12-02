@@ -105,20 +105,22 @@ export function CitizenReportList({
 
   return (
     <div className="space-y-4">
-      <div className="space-y-2.5">
-        <SearchInput
-          value={query}
-          onChange={applyQuery}
-          placeholder="Tìm theo mã, tiêu đề hoặc nội dung"
-        />
-
-        <div className="flex items-center gap-2">
-          <SlidersHorizontal
-            aria-hidden
-            strokeWidth={1.5}
-            className="size-4 shrink-0 text-on-surface/45"
-          />
-          <div className="grid min-w-0 flex-1 grid-cols-2 gap-2">
+      <div className="rounded-card border border-outline/20 bg-surface p-4 sm:p-5">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+          <div className="min-w-0 flex-1">
+            <SearchInput
+              value={query}
+              onChange={applyQuery}
+              placeholder="Tìm theo mã, tiêu đề hoặc nội dung"
+            />
+          </div>
+          <div className="flex items-center gap-2 lg:w-[24rem]">
+            <SlidersHorizontal
+              aria-hidden
+              strokeWidth={1.5}
+              className="size-4 shrink-0 text-on-surface/45"
+            />
+            <div className="grid min-w-0 flex-1 grid-cols-2 gap-2">
             <label className="sr-only" htmlFor="citizen-status-filter">
               Lọc theo trạng thái
             </label>
@@ -128,7 +130,7 @@ export function CitizenReportList({
               onChange={(event) =>
                 applyStatus(event.target.value as ReportStatus | "all")
               }
-              className="h-10 w-full rounded-control border border-outline/35 bg-surface px-2.5 text-label text-on-surface focus:border-primary focus:outline-none"
+              className="h-10 w-full rounded-control border border-outline/30 bg-surface px-2.5 text-label text-on-surface focus:border-primary focus:outline-none"
             >
               <option value="all">Tất cả trạng thái</option>
               {REPORT_STATUSES.map((item) => (
@@ -145,7 +147,7 @@ export function CitizenReportList({
               id="citizen-sort"
               value={sort}
               onChange={(event) => applySort(event.target.value as SortKey)}
-              className="h-10 w-full rounded-control border border-outline/35 bg-surface px-2.5 text-label text-on-surface focus:border-primary focus:outline-none"
+              className="h-10 w-full rounded-control border border-outline/30 bg-surface px-2.5 text-label text-on-surface focus:border-primary focus:outline-none"
             >
               {SORT_OPTIONS.map((item) => (
                 <option key={item.value} value={item.value}>
@@ -156,7 +158,8 @@ export function CitizenReportList({
           </div>
         </div>
 
-        <p className="text-caption text-on-surface/50">
+        </div>
+        <p className="mt-3 text-caption text-on-surface/50">
           {filtered.length} báo cáo
           {status !== "all" &&
             ` · ${REPORT_STATUS_META[status].label.toLowerCase()}`}

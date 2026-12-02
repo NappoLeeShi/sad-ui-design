@@ -3,39 +3,44 @@
 /*
  * SAD reporting prototype — design tokens.
  *
- * The palette below is the complete set of colours allowed by the
- * application design system. Do not add new hex values here. Secondary or
- * tertiary text is produced from `on-surface` with an opacity, never from a
- * new neutral.
+ * Palette follows the VNeID/MD3 application design system reference.
+ * Do not introduce arbitrary hex values. Secondary or tertiary text is
+ * produced from `on-surface` with opacity, never from a new neutral.
+ * Accent gold tokens are restricted: icons only / widgets only.
  */
 :root {
   color-scheme: light;
 
-  /* MD3 roles — light theme only */
-  --md-primary: #a51b1d;
+  /* MD3 roles — light theme */
+  --md-primary: #961418;
   --md-on-primary: #ffffff;
-  --md-primary-container: #ffebec;
-  --md-on-primary-container: #a51b1d;
+  --md-primary-container: #fcdde0;
+  --md-on-primary-container: #961418;
 
-  --md-secondary: #d13437;
+  --md-secondary: #dc1f26;
   --md-on-secondary: #ffffff;
-  --md-secondary-container: #fff0f1;
-  --md-on-secondary-container: #a51b1d;
+  --md-secondary-container: #fdecee;
+  --md-on-secondary-container: #961418;
 
-  --md-tertiary: #e84d51;
+  --md-tertiary: #e63b41;
   --md-on-tertiary: #ffffff;
-  --md-tertiary-container: #fff6f7;
-  --md-on-tertiary-container: #a51b1d;
+  --md-tertiary-container: #fff5f6;
+  --md-on-tertiary-container: #961418;
+
+  --md-accent: #f3cb3e;
+  --md-on-accent: #1a1a1a;
+  --md-accent-container: #f7e6b5;
+  --md-on-accent-container: #1a1a1a;
 
   --md-surface: #ffffff;
-  --md-on-surface: #000000;
-  --md-surface-variant: #f2f2f2;
-  --md-outline: #858585;
+  --md-on-surface: #1a1a1a;
+  --md-surface-variant: #ededed;
+  --md-outline: #666666;
 
-  --md-error: #b3261e;
+  --md-error: #b5171d;
   --md-on-error: #ffffff;
-  --md-error-container: #f9dedc;
-  --md-on-error-container: #b3261e;
+  --md-error-container: #f9d7da;
+  --md-on-error-container: #b5171d;
 }
 
 @theme inline {
@@ -53,6 +58,11 @@
   --color-on-tertiary: var(--md-on-tertiary);
   --color-tertiary-container: var(--md-tertiary-container);
   --color-on-tertiary-container: var(--md-on-tertiary-container);
+
+  --color-accent: var(--md-accent);
+  --color-on-accent: var(--md-on-accent);
+  --color-accent-container: var(--md-accent-container);
+  --color-on-accent-container: var(--md-on-accent-container);
 
   --color-surface: var(--md-surface);
   --color-on-surface: var(--md-on-surface);

@@ -348,8 +348,8 @@ export function InfrastructureReportForm({
       : "Chọn trên bản đồ";
 
   return (
-    <main className="flex-1 px-5 pt-5">
-      <p className="mb-5 text-caption leading-5 text-on-surface/60">
+    <div className="mx-auto max-w-3xl rounded-card border border-outline/20 bg-surface px-5 py-6 sm:px-8">
+      <p className="mb-6 text-caption leading-5 text-on-surface/60">
         Các trường có dấu{" "}
         <span aria-hidden className="font-semibold text-primary">
           *
@@ -685,6 +685,6 @@ export function InfrastructureReportForm({
         initialLocation={pickedLocation}
         autoLocate={autoLocate}
       />
-    </main>
+    </div>
   );
 }

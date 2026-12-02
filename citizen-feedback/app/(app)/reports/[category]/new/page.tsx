@@ -46,7 +46,7 @@ export default async function NewReportPage({
   const meta = REPORT_CATEGORY_META[categoryKey];
 
   return (
-    <>
+    <div>
       <PageHeader title={meta.label} backHref={meta.basePath} />
       {categoryKey === "individual" ? (
         <IndividualReportForm
@@ -61,6 +61,6 @@ export default async function NewReportPage({
           historyHref={meta.historyPath}
         />
       )}
-    </>
+    </div>
   );
 }

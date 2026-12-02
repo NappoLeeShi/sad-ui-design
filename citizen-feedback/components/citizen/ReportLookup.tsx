@@ -58,7 +58,7 @@ export function ReportLookup() {
   }
 
   return (
-    <div className="space-y-5">
+    <div className="mx-auto max-w-3xl space-y-5">
       <form onSubmit={handleSubmit} noValidate className="space-y-3">
         <Field
           id="lookup-code"

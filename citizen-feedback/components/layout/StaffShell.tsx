@@ -5,10 +5,13 @@ import {
   Building2,
   ClipboardList,
   FileText,
+  Home,
   Inbox,
   LayoutDashboard,
   LogOut,
   Menu,
+  MessageSquarePlus,
+  Search,
   Settings,
   UserRound,
   Users,
@@ -35,7 +38,30 @@ interface NavItem {
   match?: (pathname: string) => boolean;
 }
 
-const NAV_BY_ROLE: Record<Exclude<UserRole, "citizen">, NavItem[]> = {
+const NAV_BY_ROLE: Record<UserRole, NavItem[]> = {
+  citizen: [
+    {
+      href: "/home",
+      label: "Trang chủ",
+      icon: Home,
+      match: (pathname) => pathname === "/home",
+    },
+    {
+      href: "/feedback",
+      label: "Gửi phản ánh",
+      icon: MessageSquarePlus,
+      match: (pathname) =>
+        pathname.startsWith("/feedback") || pathname.startsWith("/reports"),
+    },
+    {
+      href: "/lookup",
+      label: "Tra cứu",
+      icon: Search,
+      match: (pathname) => pathname.startsWith("/lookup"),
+    },
+    { href: "/notifications", label: "Thông báo", icon: Bell },
+    { href: "/account", label: "Tài khoản", icon: UserRound },
+  ],
   intake: [
     { href: "/intake", label: "Tổng quan", icon: LayoutDashboard },
     {
@@ -102,7 +128,13 @@ const NAV_BY_ROLE: Record<Exclude<UserRole, "citizen">, NavItem[]> = {
 
 function isActive(item: NavItem, pathname: string): boolean {
   if (item.match) return item.match(pathname);
-  if (item.href === "/intake" || item.href === "/processing" || item.href === "/supervisor" || item.href === "/admin") {
+  if (
+    item.href === "/home" ||
+    item.href === "/intake" ||
+    item.href === "/processing" ||
+    item.href === "/supervisor" ||
+    item.href === "/admin"
+  ) {
     return pathname === item.href;
   }
   return pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -120,7 +152,7 @@ function SidebarContent({ onNavigate }: SidebarContentProps) {
   const pathname = usePathname();
   const { user, signOut } = useSession();
   const { store } = useAppStore();
-  const nav = NAV_BY_ROLE[user.role as Exclude<UserRole, "citizen">] ?? [];
+  const nav = NAV_BY_ROLE[user.role] ?? [];
   const unread = store ? unreadNotificationCount(store, user.id) : 0;
   const unit = store?.units.find((item) => item.id === user.unitId);
 
@@ -215,7 +247,7 @@ export function StaffShell({ children }: { children: ReactNode }) {
   const { user } = useSession();
   const { store } = useAppStore();
   const [open, setOpen] = useState(false);
-  const nav = NAV_BY_ROLE[user.role as Exclude<UserRole, "citizen">] ?? [];
+  const nav = NAV_BY_ROLE[user.role] ?? [];
   const unread = store ? unreadNotificationCount(store, user.id) : 0;
   const unit = store?.units.find((item) => item.id === user.unitId);
   const section = currentSection(nav, pathname);

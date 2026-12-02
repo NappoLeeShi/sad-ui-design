@@ -31,15 +31,15 @@ export function CitizenCategorySelection() {
     <>
       <PageHeader title="Góp ý, phản ánh" backHref="/home" historyBack={false} />
 
-      <main className="flex-1 px-5 py-6">
-        <h2 className="text-display font-semibold tracking-tight text-on-surface">
+      <div>
+        <h2 className="text-title font-semibold tracking-tight text-on-surface">
           Chọn nội dung cần phản ánh
         </h2>
         <p className="mt-2 text-body leading-6 text-on-surface/60">
           Mỗi nhóm có biểu mẫu riêng để cán bộ tiếp nhận xử lý đúng chuyên môn.
         </p>
 
-        <div className="mt-6 space-y-2.5">
+        <div className="space-y-2.5">
           {(Object.keys(REPORT_CATEGORY_META) as ReportCategory[]).map(
             (category) => {
               const meta = REPORT_CATEGORY_META[category];
@@ -110,7 +110,7 @@ export function CitizenCategorySelection() {
           </p>
         )}
 
-        <div className="mt-7 rounded-card border border-outline/25 bg-surface-variant/40 p-4">
+        <div className="rounded-card border border-outline/20 bg-surface-variant/40 p-4">
           <p className="text-label font-semibold text-on-surface">
             Đã gửi phản ánh trước đây?
           </p>
@@ -135,8 +135,8 @@ export function CitizenCategorySelection() {
           </div>
         </div>
 
-        <HotlineAction className="mt-6" />
-      </main>
+        <HotlineAction  />
+      </div>
     </>
   );
 }

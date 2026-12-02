@@ -41,6 +41,7 @@ export function SessionProvider({
     if (!current) {
       signOutMock();
       router.replace("/login");
+      router.refresh();
       return;
     }
     setUser(current);
@@ -59,7 +60,7 @@ export function SessionProvider({
       signOut,
       refreshUser,
     }),
-    [user, initialSession, signOut, refreshUser],
+    [initialSession, refreshUser, signOut, user],
   );
 
   return (

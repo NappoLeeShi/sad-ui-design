@@ -81,6 +81,7 @@ export function LoginForm({ accounts, nextPath }: LoginFormProps) {
 
     router.replace(safeNextPath(result.user.role, nextPath));
     router.refresh();
+    setSubmitting(false);
   }
 
   return (
@@ -123,7 +124,7 @@ export function LoginForm({ accounts, nextPath }: LoginFormProps) {
           </ol>
         </div>
 
-        <div className="relative max-w-[26rem] rotate-[-1.2deg] rounded-card bg-surface p-4 text-on-surface shadow-[0_24px_60px_-30px_rgba(0,0,0,0.55)]">
+        <div className="relative max-w-[26rem] rotate-[-1.2deg] rounded-card bg-surface p-4 text-on-surface shadow-[0_24px_60px_-30px_color-mix(in_srgb,var(--md-on-surface)_35%,transparent)]">
           <div className="flex items-center justify-between gap-3">
             <span className="font-mono text-caption tabular-nums text-on-surface/55">
               HT-2026-0131

@@ -119,10 +119,7 @@ export function NotificationsView() {
 
   return (
     <div
-      className={cn(
-        "space-y-5",
-        user.role === "citizen" && "px-5 py-6",
-      )}
+      className="space-y-5"
     >
       <PageHeading
         eyebrow="Hộp thư"

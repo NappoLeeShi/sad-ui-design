@@ -15,7 +15,7 @@ export default function AllReportsPage() {
     <>
       <PageHeader title="Tất cả phản ánh" backHref="/home" historyBack={false} />
 
-      <main className="flex-1 px-5 py-6">
+      <div>
         <div className="mb-5 flex items-start justify-between gap-3">
           <div className="min-w-0">
             <h2 className="text-section font-semibold text-on-surface">
@@ -35,7 +35,7 @@ export default function AllReportsPage() {
         </div>
 
         <CitizenReportList />
-      </main>
+      </div>
     </>
   );
 }

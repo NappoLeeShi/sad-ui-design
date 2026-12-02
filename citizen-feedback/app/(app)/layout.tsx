@@ -21,7 +21,11 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   }
 
   return (
-    <SessionProvider initialSession={session} initialUser={user}>
+    <SessionProvider
+      key={session.userId}
+      initialSession={session}
+      initialUser={user}
+    >
       <RoleShell>{children}</RoleShell>
     </SessionProvider>
   );

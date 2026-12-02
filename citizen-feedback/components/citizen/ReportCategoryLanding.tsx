@@ -42,25 +42,29 @@ export function ReportCategoryLanding({ category }: { category: ReportCategory }
     <>
       <PageHeader title={meta.shortLabel} backHref="/feedback" />
 
-      <main className="flex-1 px-5 py-6">
-        <span className="grid size-12 place-items-center rounded-full bg-primary-container text-primary">
-          <Icon aria-hidden strokeWidth={1.5} className="size-6" />
-        </span>
-        <h2 className="mt-4 text-display font-semibold tracking-tight text-on-surface">
-          {meta.label}
-        </h2>
-        <p className="mt-2 text-body leading-6 text-on-surface/65">
-          {meta.description}
-        </p>
+      <div className="mx-auto max-w-3xl space-y-5 rounded-card border border-outline/20 bg-surface p-5 sm:p-7">
+        <div className="flex items-start gap-4">
+          <span className="grid size-12 shrink-0 place-items-center rounded-full bg-primary-container text-primary">
+            <Icon aria-hidden strokeWidth={1.5} className="size-6" />
+          </span>
+          <div className="min-w-0">
+            <h2 className="text-title font-semibold tracking-tight text-on-surface">
+              {meta.label}
+            </h2>
+            <p className="mt-1 text-body leading-6 text-on-surface/65">
+              {meta.description}
+            </p>
+          </div>
+        </div>
 
         {!enabled && (
-          <Notice tone="warning" className="mt-5" title="Danh mục đang tạm đóng">
+          <Notice tone="warning" title="Danh mục đang tạm đóng">
             Quản trị hệ thống đã tạm đóng danh mục này. Bạn vẫn có thể xem lịch
             sử nhưng không thể gửi báo cáo mới.
           </Notice>
         )}
 
-        <div className="mt-6 space-y-2.5">
+        <div className="space-y-2.5">
           {enabled ? (
             <Link
               href={meta.newPath}
@@ -98,7 +102,7 @@ export function ReportCategoryLanding({ category }: { category: ReportCategory }
           </Link>
         </div>
 
-        <div className="mt-6 rounded-card border border-outline/20 bg-surface-variant/40 p-4">
+        <div className="rounded-card border border-outline/20 bg-surface-variant/40 p-4">
           <p className="text-label font-semibold text-on-surface">
             Trước khi gửi
           </p>
@@ -110,8 +114,8 @@ export function ReportCategoryLanding({ category }: { category: ReportCategory }
           </ul>
         </div>
 
-        <HotlineAction className="mt-6" />
-      </main>
+        <HotlineAction />
+      </div>
     </>
   );
 }
